@@ -5,12 +5,12 @@
 #include <cstdint>
 #include <cstddef>
 
-class StackA {
+class stacka {
 public:
-	StackA();
-	StackA(const StackA& src);
-	~StackA();
-	StackA& operator =(const StackA& src);
+	stacka();
+	stacka(const stacka& src);
+	~stacka();
+	stacka& operator =(const stacka& src);
 	bool is_empty() const noexcept;
 	void pop() noexcept;
 	void push(const int64_t& val);
