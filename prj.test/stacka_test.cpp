@@ -54,3 +54,14 @@ TEST_CASE("StackA: clear") {
     stack.push(30);
     CHECK(stack.top() == 30);
 }
+TEST_CASE("StackA: push into copy") {
+    StackA original;
+    original.push(1);
+    original.push(2);
+    original.push(3);
+
+    StackA copy(original);
+    copy.push(4);
+    CHECK(copy.top() == 4);
+    CHECK(original.top() == 3);
+}

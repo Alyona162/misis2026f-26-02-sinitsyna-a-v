@@ -19,7 +19,7 @@ StackA::StackA(const StackA& src) {
     data_ = new int64_t[src.size_];
     std::copy_n(src.data_, src.size_, data_);
     size_ = src.size_;
-    capacity_ = src.capacity_;
+    capacity_ = src.size_;
 }
 
 StackA::~StackA() {
