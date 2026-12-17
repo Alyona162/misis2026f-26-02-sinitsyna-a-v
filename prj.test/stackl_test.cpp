@@ -7,7 +7,7 @@
 #include <stackl/stackl.hpp>
 
 TEST_CASE("Add one element") {
-    stackl stack;
+    StackL stack;
 
     stack.push(10);
 
@@ -16,17 +16,17 @@ TEST_CASE("Add one element") {
 }
 
 TEST_CASE("Top in empty stack") {
-    stackl stack;
+    StackL stack;
 
     CHECK_THROWS_AS(stack.top(), std::out_of_range);
 
-    const stackl& const_stack = stack;
+    const StackL& const_stack = stack;
 
     CHECK_THROWS_AS(const_stack.top(), std::out_of_range);
 }
 
 TEST_CASE("Clear") {
-    stackl stack;
+    StackL stack;
 
     stack.push(30);
     stack.push(20);
@@ -43,8 +43,8 @@ TEST_CASE("Clear") {
 }
 
 TEST_CASE("Copy empty stack") {
-    stackl source;
-    stackl copy(source);
+    StackL source;
+    StackL copy(source);
 
     CHECK(copy.is_empty());
 
@@ -55,13 +55,13 @@ TEST_CASE("Copy empty stack") {
 }
 
 TEST_CASE("Copy non-empty stack") {
-    stackl source;
+    StackL source;
 
     source.push(10);
     source.push(20);
     source.push(30);
 
-    stackl copy(source);
+    StackL copy(source);
 
     CHECK(copy.top() == 30);
 
@@ -72,12 +72,12 @@ TEST_CASE("Copy non-empty stack") {
 }
 
 TEST_CASE("Copy assignment") {
-    stackl source;
+    StackL source;
 
     source.push(10);
     source.push(20);
 
-    stackl copy;
+    StackL copy;
     copy.push(100);
 
     copy = source;
@@ -91,7 +91,7 @@ TEST_CASE("Copy assignment") {
 }
 
 TEST_CASE("Self assignment") {
-    stackl stack;
+    StackL stack;
 
     stack.push(10);
     stack.push(20);

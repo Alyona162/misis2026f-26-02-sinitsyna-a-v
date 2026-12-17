@@ -1,51 +1,57 @@
 #include "stackl.hpp"
 #include <iostream>
 #include <stdexcept>
-stackl::stackl() : head(nullptr) {
+// StackL::StackL() : head(nullptr) {
+// }
+void StackL::push(const T value){
+    Node* new_node = new Node{value, head_};
+    head_ = new_node;
 }
-void stackl::push(int64_t value){
-    Node* new_node = new Node{value, head};
-    head = new_node;
-}
-int64_t stackl::top() const{
-    if (head == nullptr){
+StackL::T& StackL::top() &{
+    if (head_ == nullptr){
         throw std::out_of_range("Stack is empty");
     }
-    return head->data;
+    return head_->value;
 }
-void stackl::pop() {
-    if (head == nullptr){
+const StackL::T& StackL::top() const & {
+    if (head_ == nullptr){
+        throw std::out_of_range("Stack is empty");
+    }
+    return head_->value;
+}
+void StackL::pop() noexcept{
+    if (head_ == nullptr){
         return;
     }
-    Node* old_head = head;
-    head = head->next;
+    Node* old_head = head_;
+    head_ = head_->next;
     delete old_head;
 }
-bool stackl::is_empty() const{
-    if (head == nullptr){
+bool StackL::is_empty() const noexcept{
+    if (head_ == nullptr){
         return true;
     }else{
         return false;
     }
 }
-void stackl::clear() {
-    while (head != nullptr) {
+void StackL::clear() noexcept {
+    while (head_ != nullptr) {
         pop();
     }
 }
-stackl::~stackl(){
+StackL::~StackL(){
     clear();
 }
-stackl::stackl(const stackl& other) {
-    head = nullptr;
+StackL::StackL(const StackL& other) {
+    head_ = nullptr;
 
-    Node* current = other.head;
+    Node* current = other.head_;
     Node* tail = nullptr;
     while (current != nullptr) {
-        Node* new_node = new Node{current->data, nullptr};
+        Node* new_node = new Node{current->value, nullptr};
 
-        if (head == nullptr) {
-            head = new_node;
+        if (head_ == nullptr) {
+            head_ = new_node;
         } else {
             tail->next = new_node;
         }
@@ -54,21 +60,21 @@ stackl::stackl(const stackl& other) {
         current = current->next;
     }
 }
-stackl& stackl::operator=(const stackl& other) {
+StackL& StackL::operator=(const StackL& other) {
     if (this == &other) {
         return *this;
     }
 
     clear();
 
-    Node* current = other.head;
+    Node* current = other.head_;
     Node* tail = nullptr;
 
     while (current != nullptr) {
-        Node* new_node = new Node{current->data, nullptr};
+        Node* new_node = new Node{current->value, nullptr};
 
-        if (head == nullptr) {
-            head = new_node;
+        if (head_ == nullptr) {
+            head_ = new_node;
         } else {
             tail->next = new_node;
         }
