@@ -1,16 +1,16 @@
 #pragma once
-#ifndef STACKL_STACKA_HPP_20251128
-#define STACKL_STACKA_HPP_20251128
+#ifndef STACKA_STACKA_HPP_20251128
+#define STACKA_STACKA_HPP_20251128
 
 #include <cstdint>
 #include <cstddef>
 
-class stacka {
+class StackA {
 public:
-	stacka();
-	stacka(const stacka& src);
-	~stacka();
-	stacka& operator =(const stacka& src);
+	StackA();
+	StackA(const StackA& src);
+	~StackA();
+	StackA& operator =(const StackA& src);
 	bool is_empty() const noexcept;
 	void pop() noexcept;
 	void push(const int64_t& val);

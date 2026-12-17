@@ -10,9 +10,9 @@ namespace {
      constexpr std::size_t max_capacity = static_cast<std::size_t>(std::numeric_limits<std::ptrdiff_t>::max()) / sizeof(int64_t);
 
 }
-stacka::stacka() = default;
+StackA::StackA() = default;
 
-stacka::stacka(const stacka& src) {
+StackA::StackA(const StackA& src) {
     if (src.is_empty()) {
         return;
     }
@@ -22,13 +22,13 @@ stacka::stacka(const stacka& src) {
     capacity_ = src.capacity_;
 }
 
-stacka::~stacka() {
+StackA::~StackA() {
     clear();
 }
 
-stacka& stacka::operator=(const stacka& src) {
+StackA& StackA::operator=(const StackA& src) {
     if (this != &src) {
-        stacka copy(src);
+        StackA copy(src);
         std::swap(data_, copy.data_);
         std::swap(size_, copy.size_);
         std::swap(capacity_, copy.capacity_);
@@ -36,21 +36,21 @@ stacka& stacka::operator=(const stacka& src) {
     return *this;
 }
 
-bool stacka::is_empty() const noexcept {
+bool StackA::is_empty() const noexcept {
     return size_==0;
 }
 
-void stacka::pop() noexcept {
+void StackA::pop() noexcept {
     if (!is_empty()) {
         size_ -= 1;
     }
 }
 
-void stacka::push(const int64_t& val) {
+void StackA::push(const int64_t& val) {
     const int64_t value = val;
     if (size_ == capacity_) {
         if (capacity_ == max_capacity) {
-            throw std::length_error("stacka capacity full");
+            throw std::length_error("StackA capacity full");
         }
 
         const auto growth = std::max(capacity_, std::size_t{ 1 });
@@ -69,22 +69,22 @@ void stacka::push(const int64_t& val) {
     size_ += 1;
 }
 
-int64_t& stacka::top() {
+int64_t& StackA::top() {
     if (is_empty()) {
-        throw std::out_of_range("stacka is empty");
+        throw std::out_of_range("StackA is empty");
     }
     return data_[size_ - 1];
 }
 
-const int64_t& stacka::top() const {
+const int64_t& StackA::top() const {
     if (is_empty()) {
-        throw std::out_of_range("stacka is empty");
+        throw std::out_of_range("StackA is empty");
     }
 
     return data_[size_ - 1];
 }
 
-void stacka::clear() noexcept {
+void StackA::clear() noexcept {
     delete[] data_;
     data_ = nullptr;
     size_ = 0;

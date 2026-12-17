@@ -6,9 +6,9 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <doctest/doctest.h>
 
-TEST_CASE("stacka: empty stack") {
-    stacka stack;
-    const stacka& view = stack;
+TEST_CASE("StackA: empty stack") {
+    StackA stack;
+    const StackA& view = stack;
 
     CHECK(stack.is_empty());
     stack.pop();
@@ -18,13 +18,13 @@ TEST_CASE("stacka: empty stack") {
     CHECK_THROWS_AS(view.top(), std::out_of_range);
 }
 
-TEST_CASE("stacka: push, pop and top") {
-    stacka stack;
+TEST_CASE("StackA: push, pop and top") {
+    StackA stack;
     stack.push(10);
     stack.push(20);
     REQUIRE_FALSE(stack.is_empty());
 
-    const stacka& view = stack;
+    const StackA& view = stack;
     CHECK(view.top() == 20);
 
     stack.top() = 30;
@@ -36,16 +36,16 @@ TEST_CASE("stacka: push, pop and top") {
     CHECK(stack.is_empty());
 }
 
-TEST_CASE("stacka: copy constructor") {
-    stacka original;
+TEST_CASE("StackA: copy constructor") {
+    StackA original;
     original.push(10);
-    stacka copy(original);
+    StackA copy(original);
     CHECK(copy.top() == 10);
     copy.top() = 20;   
     CHECK(original.top() == 10);
 }
-TEST_CASE("stacka: clear") {
-    stacka stack;
+TEST_CASE("StackA: clear") {
+    StackA stack;
     stack.push(10);
     stack.push(20);
     stack.clear();
