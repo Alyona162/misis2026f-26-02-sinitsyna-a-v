@@ -1,4 +1,4 @@
-STAMP: 20261224-093001
+STAMP: 20261224-100706
 OK: file codeforces.id is correct
 ERROR: file prj.labs/arrayd/arrayd.hpp is absent
 ERROR: file prj.labs/arrayd/CMakeLists.txt is absent
@@ -26,7 +26,7 @@ ERROR: lab arrayt - test build failed
 STATUS: lab stackl - test-ok
 STATUS: lab stacka - test-ok
 ERROR: lab queuea - test build failed
-ERROR: lab queuea - test build failed
+ERROR: lab queuel - test build failed
 ERROR: lab arrayd_m - test build failed
 STATUS: lab stackl_m - test-failed
 STATUS: lab stacka_m - test-failed
